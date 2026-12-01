@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Escola Ivy Ifaleye//Despertar da Erveira//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:O Despertar da Erveir@
+X-WR-TIMEZONE:America/Sao_Paulo
+BEGIN:VEVENT
+UID:despertar-2026-aula-1@escolaivyifaleye.com.br
+DTSTAMP:20261201T010000Z
+DTSTART:20261207T220000Z
+DTEND:20261207T230000Z
+SUMMARY:O Despertar da Erveir@ · Aula 1: O poder das ervas que já moram na sua casa
+DESCRIPTION:A aula é liberada às 6h no YouTube. Assista até as 17h. Live de dúvidas às 19h no Instagram @ivyifaleye. Todos os horários são de Brasília.
+LOCATION:https://www.instagram.com/ivyifaleye/
+URL:https://escolaivyifaleye.com.br/erveira/agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:despertar-2026-aula-2@escolaivyifaleye.com.br
+DTSTAMP:20261201T010000Z
+DTSTART:20261208T220000Z
+DTEND:20261208T230000Z
+SUMMARY:O Despertar da Erveir@ · Aula 2: Orí\, o sagrado que habita em você
+DESCRIPTION:A aula é liberada às 6h no YouTube. Assista até as 17h. Live de dúvidas às 19h no Instagram @ivyifaleye. Todos os horários são de Brasília.
+LOCATION:https://www.instagram.com/ivyifaleye/
+URL:https://escolaivyifaleye.com.br/erveira/agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:despertar-2026-aula-3@escolaivyifaleye.com.br
+DTSTAMP:20261201T010000Z
+DTSTART:20261209T220000Z
+DTEND:20261209T230000Z
+SUMMARY:O Despertar da Erveir@ · Aula 3: Assuma sua herança\, o caminho da erveira
+DESCRIPTION:A aula é liberada às 6h no YouTube. Assista até as 17h. Live de dúvidas às 19h no Instagram @ivyifaleye. Todos os horários são de Brasília.
+LOCATION:https://www.instagram.com/ivyifaleye/
+URL:https://escolaivyifaleye.com.br/erveira/agenda
+END:VEVENT
+END:VCALENDAR
