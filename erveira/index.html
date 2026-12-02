@@ -515,6 +515,19 @@ fbq('init','954778512899267');fbq('track','PageView');
           if (url.origin === 'https://eco.us15.list-manage.com' && url.pathname === '/subscribe') {
             const link = document.createElement('a');
             link.href = url.href;
+            link.addEventListener('click', event => {
+              event.preventDefault();
+              const confirmForm = document.createElement('form');
+              confirmForm.method = 'POST';
+              confirmForm.action = url.origin + '/subscribe/post';
+              for (const [name, value] of url.searchParams) {
+                const input = document.createElement('input');
+                input.type = 'hidden'; input.name = name; input.value = value;
+                confirmForm.appendChild(input);
+              }
+              document.body.appendChild(confirmForm);
+              confirmForm.submit();
+            });
             link.textContent = 'Confirmar minha inscrição';
             link.style.cssText = 'display:block;margin-top:12px;padding:14px;background:#F0A000;color:#2A1A0E;text-align:center;font-weight:700';
             msg.appendChild(link);
