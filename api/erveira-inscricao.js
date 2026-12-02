@@ -37,7 +37,12 @@ function createHandler({ fetchImpl = fetch, env = process.env } = {}) {
     if (env.MAILCHIMP_API_KEY) {
       try {
         const result = await registerMember({ fetchImpl, key: env.MAILCHIMP_API_KEY, nome, email, phone, attribution: body.attribution });
-        if (result.restricted) return send(400, { ok: false, field: 'email', message: 'Este e-mail precisa confirmar a inscrição no Mailchimp. Fale com a escola para regularizar seu cadastro.' });
+        if (result.invalidEmail) return send(400, { ok: false, field: 'email', message: 'Não conseguimos entregar mensagens neste endereço. Confira se digitou corretamente ou use outro e-mail para garantir sua vaga.' });
+        if (result.reconfirm) {
+          const confirmation = new URL('https://eco.us15.list-manage.com/subscribe');
+          for (const [field, value] of Object.entries({ u: 'da6f3a2d4fd2aef20679be707', id: '375e915980', EMAIL: email, FNAME: nome.split(/\s+/)[0], PHONE: '+55' + phone, tags: EVENT_TAG_ID })) confirmation.searchParams.set(field, value);
+          return send(409, { ok: false, field: 'email', reconfirm_url: confirmation.href, message: 'Você cancelou o recebimento de e-mails anteriormente. Confirme abaixo que deseja se inscrever novamente para participar do evento.' });
+        }
         const meta_receipt = issueReceipt({ event_id: body.event_id, email, phone: '+55' + phone, first_name: nome }, env.META_CAPI_TOKEN);
         return send(200, { ok: true, pending: false, ...(meta_receipt ? { meta_receipt } : {}) });
       } catch {
