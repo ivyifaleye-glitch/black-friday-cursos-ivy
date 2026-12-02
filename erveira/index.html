@@ -510,6 +510,16 @@ fbq('init','954778512899267');fbq('track','PageView');
       const result = await response.json();
       if (!response.ok || !result.ok) {
         erro({ nome, email, whatsapp: zap }[result.field], result.message || 'Não conseguimos concluir sua inscrição. Tente novamente.');
+        if (result.reconfirm_url) {
+          const url = new URL(result.reconfirm_url);
+          if (url.origin === 'https://eco.us15.list-manage.com' && url.pathname === '/subscribe') {
+            const link = document.createElement('a');
+            link.href = url.href;
+            link.textContent = 'Confirmar minha inscrição';
+            link.style.cssText = 'display:block;margin-top:12px;padding:14px;background:#F0A000;color:#2A1A0E;text-align:center;font-weight:700';
+            msg.appendChild(link);
+          }
+        }
         return;
       }
       try { sessionStorage.setItem('erveira-primeiro-nome', dados.nome.split(/\s+/)[0]); } catch {}
