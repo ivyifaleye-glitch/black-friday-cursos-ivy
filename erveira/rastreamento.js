@@ -29,13 +29,13 @@
     async lead(data, result) {
       if (!result.ok || result.pending || !data.event_id) return;
       const firstName = data.nome.trim().split(/\s+/)[0].toLowerCase();
-      const email = data.email.trim().toLowerCase(), phone = '55' + data.whatsapp.replace(/\D/g, '');
-      track('init', pixel, { em: email, fn: firstName, ph: phone, country: 'br' });
+      const email = data.email.trim().toLowerCase(), phone = data.whatsapp.replace(/\D/g, '');
+      track('init', pixel, { em: email, fn: firstName, ph: phone });
       track('track', 'Lead', { content_name: 'O Despertar da Erveir@', value: 0, currency: 'BRL' }, { eventID: data.event_id });
       let fbc = cookie('_fbc');
       if (!fbc && source.FBCLID) fbc = 'fb.1.' + (source.fbclid_time || Date.now()) + '.' + source.FBCLID;
       const started = Date.now();
-      const post = fetch('/api/meta-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ event_id: data.event_id, email, phone, first_name: firstName, fbp: cookie('_fbp'), fbc, event_source_url: location.href, receipt: result.meta_receipt }) }).catch(() => {});
+      const post = fetch('/api/meta-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ event_id: data.event_id, email, phone: '+' + phone, first_name: firstName, fbp: cookie('_fbp'), fbc, event_source_url: location.href, receipt: result.meta_receipt }) }).catch(() => {});
       await Promise.race([post, new Promise(resolve => setTimeout(resolve, 1500))]);
       const remaining = 400 - (Date.now() - started);
       if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));

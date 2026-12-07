@@ -341,8 +341,8 @@ fbq('init','954778512899267');fbq('track','PageView');
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="voce@email.com">
         </div>
         <div class="campo">
-          <label class="rotulo" for="whatsapp">WhatsApp com DDD</label>
-          <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" required placeholder="(21) 99999-9999" maxlength="15">
+          <label class="rotulo" for="whatsapp">WhatsApp com DDD ou código do país</label>
+          <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="Brasil: (21) 99999-9999 · Exterior: +351…" maxlength="32">
         </div>
         <div class="hp" aria-hidden="true"><input type="text" name="hp" tabindex="-1" autocomplete="off"></div>
         <button class="botao" type="submit" id="botao-enviar">Garantir minha vaga</button>
@@ -475,6 +475,7 @@ fbq('init','954778512899267');fbq('track','PageView');
   </div>
 </footer>
 
+<script src="/erveira/phone.js"></script>
 <script>
 (function(){
   const form = document.getElementById('form-inscricao');
@@ -484,10 +485,7 @@ fbq('init','954778512899267');fbq('track','PageView');
   const email = document.getElementById('email');
   const zap = document.getElementById('whatsapp');
   let sending = false;
-  zap.addEventListener('input', () => {
-    const d = zap.value.replace(/\D/g, '').slice(0, 11);
-    zap.value = d.length <= 2 ? d : '(' + d.slice(0, 2) + ') ' + (d.length > 7 ? d.slice(2, -4) + '-' + d.slice(-4) : d.slice(2));
-  });
+
   function erro(campo, texto){
     msg.textContent = texto;
     if (campo) { campo.setAttribute('aria-invalid', 'true'); }
@@ -501,7 +499,8 @@ fbq('init','954778512899267');fbq('track','PageView');
     const dados = { nome: nome.value.trim(), email: email.value.trim(), whatsapp: zap.value, hp: form.elements.hp.value, event_id: window.erveiraTracking?.eventId(), attribution: window.erveiraTracking?.attribution() };
     if (dados.nome.length < 2) return erro(nome, 'Escreva o seu nome.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(dados.email)) return erro(email, 'Confira o seu e-mail.');
-    if (!/^[1-9]\d{9,10}$/.test(zap.value.replace(/\D/g, ''))) return erro(zap, 'Escreva o seu WhatsApp com DDD.');
+    dados.whatsapp = window.normalizeRegistrationPhone(zap.value);
+    if (!dados.whatsapp) return erro(zap, 'No Brasil, informe o DDD e o número. Para outros países, comece com + e o código do país.');
     sending = true;
     botao.disabled = true;
     botao.textContent = 'Enviando...';

@@ -15,11 +15,11 @@ function createHandler({ fetchImpl = fetch, env = process.env, logger = console,
     // A receipt is issued only after Mailchimp confirms the registration.
     if (!validReceipt(data, env.META_CAPI_TOKEN, now())) return reply(403, { ok: false });
     const email = normalizeEmail(data.email), phone = normalizePhone(data.phone), firstName = normalizeName(data.first_name);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^55[1-9]\d{9,10}$/.test(phone) || !firstName) return reply(400, { ok: false });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^[1-9]\d{6,14}$/.test(phone) || !firstName) return reply(400, { ok: false });
     let source;
     try { source = new URL(data.event_source_url); if (!ORIGINS.has(source.origin)) throw Error(); source.search = ''; source.hash = ''; }
     catch { return reply(400, { ok: false }); }
-    const user = { em: [hash(email)], ph: [hash(phone)], fn: [hash(firstName)], country: [hash('br')] };
+    const user = { em: [hash(email)], ph: [hash(phone)], fn: [hash(firstName)] };
     for (const key of ['fbp', 'fbc']) if (typeof data[key] === 'string' && /^fb\.\d+\.\d{13}\.[A-Za-z0-9_.-]{1,500}$/.test(data[key])) user[key] = data[key];
     const forwarded = req.headers['x-forwarded-for'];
     const ip = (Array.isArray(forwarded) ? forwarded[0] : forwarded || '').split(',')[0].trim();
