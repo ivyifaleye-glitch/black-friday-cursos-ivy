@@ -23,6 +23,10 @@
     {
       "source": "/erveira/obrigado",
       "destination": "/erveira/obrigado.html"
+    },
+    {
+      "source": "/aulas",
+      "destination": "/aulas.html"
     }
   ],
   "headers": [
@@ -42,6 +46,32 @@
     {
       "source": "/erveira/obrigado.html",
       "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com https://connect.facebook.net"
+        }
+      ]
+    },
+    {
+      "source": "/aulas",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com https://connect.facebook.net"
+        }
+      ]
+    },
+    {
+      "source": "/aulas.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
         {
           "key": "Content-Security-Policy",
           "value": "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com https://connect.facebook.net"

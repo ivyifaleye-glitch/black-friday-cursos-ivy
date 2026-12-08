@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>As aulas · O Despertar da Erveir@</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2A1A0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet">
+
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','954778512899267');fbq('track','PageView');
+</script>
+
+<style>
+  :root{
+    --raiz:#2A1A0E; --madeira:#6B4526; --girassol:#F0A000; --girassol-claro:#FFC23D;
+    --hibisco:#C0507E; --folha:#4F6B3A; --papel:#F6EEDF; --tinta:#2B2A20;
+    --serif:"Fraunces", Georgia, serif; --mao:"Caveat", cursive; --sans:"DM Sans", system-ui, sans-serif;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  body{ margin:0; background:var(--raiz); color:var(--papel); font-family:var(--sans); font-size:17px;
+        line-height:1.5; -webkit-font-smoothing:antialiased; }
+  @media (min-width:900px){ body{ font-size:18px; } }
+  h1,h2{ font-family:var(--serif); font-weight:400; line-height:1.1; margin:0; }
+  p{ margin:0 0 1em; }
+
+  .topo{ padding:64px 24px 56px; text-align:center; }
+  @media (min-width:900px){ .topo{ padding:96px 24px 80px; } }
+  .topo .wrap{ max-width:620px; margin:0 auto; }
+
+  .marca{ display:inline-block; line-height:1; margin-bottom:40px; }
+  .marca__topo{ display:block; font-family:var(--serif); color:var(--papel); font-size:20px; }
+  .marca__nome{ display:inline-block; font-family:var(--mao); font-weight:600; color:var(--girassol);
+                font-size:50px; transform:rotate(-3deg); }
+  @media (min-width:900px){ .marca__topo{ font-size:26px; } .marca__nome{ font-size:66px; } }
+
+  .mao{ font-family:var(--mao); font-weight:600; color:var(--girassol); font-size:30px; display:inline-block;
+        transform:rotate(-2deg); margin-bottom:10px; }
+  @media (min-width:900px){ .mao{ font-size:40px; } }
+
+  .titulo{ font-size:40px; margin-bottom:18px; }
+  @media (min-width:900px){ .titulo{ font-size:60px; } }
+
+  .passo{ display:inline-block; background:var(--hibisco); color:var(--papel); font-weight:700; text-transform:uppercase;
+          letter-spacing:.12em; font-size:13px; padding:6px 12px; margin-bottom:22px; transform:rotate(-1deg); }
+
+  .botao{ display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:56px;
+          width:100%; max-width:440px; padding:0 28px; background:var(--girassol); color:var(--raiz); border-radius:0;
+          font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:14px; text-decoration:none;
+          transition:background .15s ease; margin:12px 0 14px; }
+  @media (max-width:420px){ .botao{ letter-spacing:.06em; padding:0 16px; gap:10px; } }
+  @media (min-width:900px){ .botao{ font-size:15px; } }
+  .botao:hover, .botao:focus-visible{ background:var(--girassol-claro); }
+  .botao:focus-visible{ outline:2px solid var(--papel); outline-offset:3px; }
+  .botao svg{ width:22px; height:22px; flex:none; }
+  .nota{ font-size:15px; color:rgba(246,238,223,.7); }
+
+  .agenda{ background:var(--papel); color:var(--tinta); padding:64px 24px; }
+  @media (min-width:900px){ .agenda{ padding:96px 24px; } }
+  .agenda .wrap{ max-width:680px; margin:0 auto; }
+  .agenda h2{ color:var(--madeira); font-size:32px; margin-bottom:28px; }
+  @media (min-width:900px){ .agenda h2{ font-size:44px; } }
+  .dias{ list-style:none; margin:0 0 32px; padding:0; }
+  .dias li{ display:grid; grid-template-columns:96px 1fr; gap:16px; padding:18px 0; border-top:1px solid rgba(43,42,32,.15); }
+  .dias li:last-child{ border-bottom:1px solid rgba(43,42,32,.15); }
+  .dias .data{ font-family:var(--serif); font-size:30px; color:var(--madeira); line-height:1; }
+  .dias .data small{ display:block; font-family:var(--sans); font-weight:700; text-transform:uppercase;
+                     letter-spacing:.12em; font-size:12px; color:var(--folha); margin-top:6px; }
+  .dias b{ display:block; font-family:var(--serif); font-weight:400; font-size:20px; color:var(--raiz); margin-bottom:2px; }
+  .dias span{ font-size:15px; color:rgba(43,42,32,.75); }
+  .lembrete{ border:2px dashed var(--girassol); padding:18px 20px; }
+  .lembrete b{ color:var(--folha); text-transform:uppercase; letter-spacing:.12em; font-size:13px; display:block; margin-bottom:6px; }
+  .lembrete p{ margin:0; }
+  .lembrete a{ color:var(--madeira); font-weight:700; }
+
+  .video{ position:relative; width:100%; aspect-ratio:16/9; margin:8px 0 12px; background:#000;
+          box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .video iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video-wrap{ max-width:860px; margin:0 auto 48px; }
+  .sub{ font-size:17px; color:rgba(246,238,223,.85); margin-bottom:28px; }
+  .divisor{ width:64px; height:2px; background:var(--girassol); margin:8px auto 40px; border:0; }
+
+  footer{ background:var(--raiz); color:rgba(246,238,223,.7); text-align:center; padding:40px 24px 48px; font-size:15px; }
+  footer a{ color:var(--papel); text-decoration:none; border-bottom:1px solid rgba(246,238,223,.35); }
+
+  .contador{ display:inline-flex; gap:10px; margin:6px 0 10px; }
+  .contador div{ background:rgba(246,238,223,.08); border:1px solid rgba(246,238,223,.18); min-width:68px; padding:10px 6px 8px; }
+  .contador b{ display:block; font-family:var(--serif); font-weight:400; font-size:32px; line-height:1; color:var(--girassol-claro); }
+  .contador small{ font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:rgba(246,238,223,.7); }
+  .prazo{ font-size:15px; color:rgba(246,238,223,.8); margin-bottom:0; }
+  .abas{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:860px; margin:0 auto 18px; padding:0 16px; }
+  .aba{ font:inherit; cursor:pointer; text-align:left; background:rgba(246,238,223,.06); color:var(--papel);
+        border:1px solid rgba(246,238,223,.2); padding:12px 12px 10px; border-radius:0; }
+  .aba small{ display:block; font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:11px; color:var(--girassol); }
+  .aba span{ display:block; font-family:var(--serif); font-size:16px; line-height:1.2; margin-top:4px; }
+  .aba em{ display:block; font-style:normal; font-size:12px; margin-top:6px; color:rgba(246,238,223,.65); }
+  .aba[aria-selected="true"]{ background:var(--papel); color:var(--raiz); border-color:var(--papel); }
+  .aba[aria-selected="true"] em{ color:var(--folha); }
+  .aba.feita em{ color:#9BC27F; } .aba[aria-selected="true"].feita em{ color:var(--folha); }
+  .aba[disabled]{ opacity:.55; cursor:default; }
+  @media (max-width:520px){ .aba span{ display:none; } .aba{ text-align:center; } }
+  .aula{ max-width:860px; margin:0 auto; padding:0 16px; text-align:left; }
+  .aula h2{ font-size:30px; margin:6px 0 8px; } @media (min-width:900px){ .aula h2{ font-size:40px; } }
+  .aula .desc{ color:rgba(246,238,223,.85); margin-bottom:14px; }
+  .bloqueada{ aspect-ratio:16/9; background:rgba(246,238,223,.06); border:1px dashed rgba(246,238,223,.3);
+              display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; }
+  .bloqueada .mao{ margin:0; }
+  .check{ display:flex; align-items:center; gap:10px; font-size:16px; cursor:pointer; margin:6px 0 0; user-select:none; }
+  .check input{ width:22px; height:22px; accent-color:var(--girassol); }
+  .vip{ background:var(--folha); padding:56px 24px; text-align:center; }
+  .vip .wrap{ max-width:620px; margin:0 auto; }
+  .vip .botao{ background:var(--papel); } .vip .botao:hover{ background:#fff; }
+  .capa{ position:absolute; inset:0; width:100%; height:100%; border:0; padding:0; cursor:pointer; background:#1a120a center/cover no-repeat; }
+  .capa::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.45)); }
+  .play{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:84px; height:60px; z-index:1; transition:transform .15s ease; }
+  .capa:hover .play, .capa:focus-visible .play{ transform:translate(-50%,-50%) scale(1.08); }
+  .capa .rotulo{ position:absolute; left:0; right:0; bottom:16px; z-index:1; color:#fff; font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:13px; text-align:center; }
+  .botao.assistir{ background:#E0261B; color:#fff; } .botao.assistir:hover, .botao.assistir:focus-visible{ background:#F23A2E; }
+  .botao.assistir svg{ width:24px; height:24px; }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+
+<section class="topo" style="padding-bottom:48px">
+  <div class="wrap">
+    <div class="marca" aria-label="O Despertar da Erveir@">
+      <span class="marca__topo">O Despertar da</span>
+      <span class="marca__nome">Erveir@</span>
+    </div>
+    <p class="mao" id="saudacao">Seja bem-vind@ ao Despertar da Erveir@!</p>
+    <h1 class="titulo">As aulas estão no ar</h1>
+    <p class="sub">Escolha a aula e assista agora. Elas ficam disponíveis só até <b id="prazo-texto">domingo, 13/12, às 23h59</b>. Depois, saem do ar.</p>
+    <div class="contador" id="contador" aria-live="polite">
+      <div><b id="c-d">0</b><small>dias</small></div><div><b id="c-h">00</b><small>horas</small></div>
+      <div><b id="c-m">00</b><small>min</small></div><div><b id="c-s">00</b><small>seg</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="area-aulas" style="padding:0 0 64px">
+  <div class="abas" role="tablist" id="abas"></div>
+  <div class="aula" id="aula"></div>
+</section>
+
+
+
+<section class="agenda">
+  <div class="wrap">
+    <div class="lembrete">
+      <b>Ganhe o material-resumo das 3 aulas</b>
+      <p>Comente em cada aula no YouTube o seu nome, a sua cidade e “Eu sou erveira” ou “Eu sou erveiro”, e <a href="https://docs.google.com/forms/d/e/1FAIpQLSeetew1uJRq2EDPIshKzt6oVR90j9i96TMLMnYZsrid8DbkoA/viewform" target="_blank" rel="noopener">responda o questionário</a>, se ainda não respondeu. As lives são às 19h no Instagram <a href="https://www.instagram.com/ivyifaleye/" target="_blank" rel="noopener">@ivyifaleye</a>, e os avisos continuam chegando no grupo do WhatsApp em que você já está.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Ivy Ifálèyẹ · Saberes Ancestrais</p>
+  <a href="https://www.instagram.com/ivyifaleye/" target="_blank" rel="noopener">@ivyifaleye</a>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO: só mexa aqui.
+   - youtube: o código do vídeo (o que vem depois de youtu.be/).
+   - libera: data e hora em que a aula aparece (horário de Brasília).
+   - capa: opcional. Imagem própria da capa (ex.: "/erveira/capa-aula1.jpg").
+     Vazio = usa a miniatura do próprio vídeo no YouTube.
+   ===================================================================== */
+const AULAS = [
+  { n:1, youtube:"5-K0KiyA2s4", capa:"", libera:"2026-12-07T06:00:00-03:00", data:"Segunda, 7/12",
+    titulo:"O poder das ervas que já moram na sua casa", desc:"Alecrim, manjericão e louro, e a conversa de planta, que desperta as ervas antes do banho." },
+  { n:2, youtube:"G5o_OY21Hfw", capa:"", libera:"2026-12-08T06:00:00-03:00", data:"Terça, 8/12",
+    titulo:"Orí: o sagrado que habita em você", desc:"Os três boldos, a intenção de cada um e o banho de Orí com o pano branco." },
+  { n:3, youtube:"COLE_ID_AULA_3", capa:"", libera:"2026-12-09T06:00:00-03:00", data:"Quarta, 9/12",
+    titulo:"Assuma sua herança: o caminho da erveira", desc:"Muito além dos banhos: benzimentos, círculos de ervas e alquimias vegetais." },
+];
+const PRAZO       = "2026-12-13T23:59:00-03:00";  // quando as aulas saem do ar
+const URL_VENDAS  = "";                            // depois do prazo, a página manda para cá (página de vendas)
+
+(function(){
+  const agora = () => Date.now(), t = s => new Date(s).getTime();
+  const chave = n => "erveira_assisti_" + n;
+  const feita = n => { try { return localStorage.getItem(chave(n)) === "1"; } catch(e){ return false; } };
+  const marcar = (n,v) => { try { v ? localStorage.setItem(chave(n),"1") : localStorage.removeItem(chave(n)); } catch(e){} };
+  const temId = a => a.youtube && !/^COLE_/.test(a.youtube);
+  const liberada = a => agora() >= t(a.libera);
+
+  // Depois do prazo: sai do ar
+  if (agora() >= t(PRAZO)) {
+    if (URL_VENDAS) { location.replace(URL_VENDAS); return; }
+    document.getElementById("area-aulas").innerHTML = '<div class="aula" style="text-align:center"><h2>As aulas saíram do ar</h2><p class="desc">Obrigada por ter caminhado com a gente no Despertar da Erveir@.</p></div>';
+    document.getElementById("contador").hidden = true;
+    document.querySelector(".sub").textContent = "O período para assistir às aulas terminou.";
+  }
+
+  const nome = new URLSearchParams(location.search).get("nome");
+  if (nome) { const p = nome.trim().split(/\s+/)[0].slice(0,30); if (p) document.getElementById("saudacao").textContent = "Seja bem-vind@, " + p + "!"; }
+
+  // Contador
+  const pad = x => String(x).padStart(2,"0");
+  function tique(){
+    let s = Math.max(0, Math.floor((t(PRAZO)-agora())/1000));
+    document.getElementById("c-d").textContent = Math.floor(s/86400); s%=86400;
+    document.getElementById("c-h").textContent = pad(Math.floor(s/3600)); s%=3600;
+    document.getElementById("c-m").textContent = pad(Math.floor(s/60));
+    document.getElementById("c-s").textContent = pad(s%60);
+  }
+  tique(); setInterval(tique, 1000);
+
+  if (agora() >= t(PRAZO)) return;
+
+  // Abas e aula
+  const abas = document.getElementById("abas"), caixa = document.getElementById("aula");
+  function status(a){ if (!liberada(a)) return "libera " + a.data.toLowerCase() + ", às 6h"; return feita(a.n) ? "✓ assisti" : "▶ assista agora"; }
+  function desenharAbas(sel){
+    abas.innerHTML = "";
+    AULAS.forEach(a => {
+      const b = document.createElement("button");
+      b.className = "aba" + (feita(a.n) ? " feita" : ""); b.setAttribute("role","tab");
+      b.setAttribute("aria-selected", a.n === sel ? "true" : "false");
+      b.innerHTML = "<small>Aula " + a.n + "</small><span>" + a.titulo + "</span><em>" + status(a) + "</em>";
+      b.onclick = () => abrir(a.n, true);
+      abas.appendChild(b);
+    });
+  }
+  function abrir(n, rolar){
+    const a = AULAS.find(x => x.n === n) || AULAS[0];
+    desenharAbas(a.n);
+    history.replaceState(null, "", "#aula-" + a.n);
+    let video;
+    if (!liberada(a)) {
+      video = '<div class="bloqueada"><p class="mao">Ainda não chegou a hora</p><p>A Aula ' + a.n + ' entra no ar ' + a.data.toLowerCase() + ', às 6h.</p></div>';
+    } else if (!temId(a)) {
+      video = '<div class="bloqueada"><p class="mao">Já já!</p><p>O vídeo da Aula ' + a.n + ' aparece aqui em instantes. Atualize a página daqui a pouco.</p></div>';
+    } else {
+      const play = '<svg class="play" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z" fill="#E0261B"/><path d="M27 34.3 44.8 24 27 13.7Z" fill="#fff"/></svg>';
+      video = '<div class="video" id="player"><a class="capa" id="capa" href="https://youtu.be/' + a.youtube + '" target="_blank" rel="noopener" aria-label="Assistir à Aula ' + a.n + ' no YouTube" style="background-image:url(' + (a.capa || 'https://i.ytimg.com/vi/' + a.youtube + '/maxresdefault.jpg') + '),url(https://i.ytimg.com/vi/' + a.youtube + '/hqdefault.jpg)">' + play + (a.capa ? '' : '<span class="rotulo">Aula ' + a.n + ' · toque para assistir</span>') + '</a></div>' +
+              '<a class="botao assistir" id="assistir" href="https://youtu.be/' + a.youtube + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>Assista agora no YouTube</a>' +
+              '<p class="nota">A aula abre no YouTube. Depois, volte aqui para marcar que assistiu e ver as outras.</p>' +
+              '<label class="check"><input type="checkbox" id="marca"' + (feita(a.n) ? " checked" : "") + '> Já assisti a esta aula</label>';
+    }
+    caixa.innerHTML = '<span class="passo">Aula ' + a.n + ' · ' + a.data + '</span><h2>' + a.titulo + '</h2><p class="desc">' + a.desc + '</p>' + video;
+    const capa = document.getElementById("capa"), btn = document.getElementById("assistir");
+    function tocar(){ if (window.fbq) fbq("trackCustom", "PlayAula", { aula: a.n }); }
+    if (capa) capa.onclick = tocar;
+    if (btn) btn.onclick = tocar;
+    const m = document.getElementById("marca");
+    if (m) m.onchange = () => { marcar(a.n, m.checked); desenharAbas(a.n); };
+    if (window.fbq && liberada(a)) fbq("trackCustom", "AssistiuAula", { aula: a.n });
+    if (rolar) abas.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+  // Qual aula abre: a do link (#aula-2 ou ?aula=2); senão a primeira liberada que a pessoa ainda não marcou; senão a mais recente
+  const pedida = parseInt((location.hash.match(/aula-(\d)/) || [])[1] || new URLSearchParams(location.search).get("aula"), 10);
+  const lib = AULAS.filter(liberada);
+  const inicial = AULAS.some(a => a.n === pedida) ? pedida : ((lib.find(a => !feita(a.n)) || lib[lib.length-1] || AULAS[0]).n);
+  abrir(inicial, false);
+})();
+</script>
+</body>
+</html>
