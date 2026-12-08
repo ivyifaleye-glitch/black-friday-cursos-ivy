@@ -27,6 +27,10 @@
     {
       "source": "/aulas",
       "destination": "/aulas.html"
+    },
+    {
+      "source": "/sabedoria-das-plantas",
+      "destination": "/sabedoria-das-plantas.html"
     }
   ],
   "headers": [
