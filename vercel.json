@@ -31,6 +31,10 @@
     {
       "source": "/sabedoria-das-plantas",
       "destination": "/sabedoria-das-plantas.html"
+    },
+    {
+      "source": "/erveira/aulas",
+      "destination": "/aulas.html"
     }
   ],
   "headers": [
@@ -71,6 +75,19 @@
     },
     {
       "source": "/aulas.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com https://connect.facebook.net"
+        }
+      ]
+    },
+    {
+      "source": "/erveira/aulas",
       "headers": [
         {
           "key": "X-Robots-Tag",

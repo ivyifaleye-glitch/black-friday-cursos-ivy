@@ -139,6 +139,7 @@ fbq('init','954778512899267');fbq('track','PageView');
       <div><b id="c-d">0</b><small>dias</small></div><div><b id="c-h">00</b><small>horas</small></div>
       <div><b id="c-m">00</b><small>min</small></div><div><b id="c-s">00</b><small>seg</small></div>
     </div>
+    <p style="margin:18px 0 0" id="faixa-vip" hidden><a href="#bloco-vip" style="display:inline-block;background:var(--hibisco);color:var(--papel);font-weight:700;text-decoration:none;padding:12px 18px">Já assistiu às 3 aulas? Entre no Grupo VIP e receba a oferta especial ↓</a></p>
   </div>
 </section>
 
@@ -148,6 +149,17 @@ fbq('init','954778512899267');fbq('track','PageView');
 </section>
 
 
+
+<section class="vip" id="bloco-vip" hidden>
+  <div class="wrap">
+    <span class="passo" style="background:var(--raiz)" id="vip-selo">Assistiu às 3 aulas?</span>
+    <h2 class="titulo" style="font-size:34px">O seu próximo passo é o Grupo VIP</h2>
+    <p>É lá dentro que a Ivy libera a oferta especial para você entrar na formação Sabedoria Ancestral das Plantas, com a condição de fundadora da Turma Girassol.</p>
+    <p><b>Essa condição existe só no Grupo VIP e só até domingo, 13/12, às 23h59.</b></p>
+    <a class="botao" id="botao-vip" href="#" target="_blank" rel="noopener">Quero entrar no Grupo VIP</a>
+    <p class="nota" style="color:rgba(246,238,223,.85)">Ainda não terminou as aulas? Assista acima e entre no grupo para não perder a oferta.</p>
+  </div>
+</section>
 
 <section class="agenda">
   <div class="wrap">
@@ -180,6 +192,8 @@ const AULAS = [
     titulo:"Assuma sua herança: o caminho da erveira", desc:"Muito além dos banhos: benzimentos, círculos de ervas e alquimias vegetais. Estreia em 9/12, às 6h (horário de Brasília)." },
 ];
 const PRAZO       = "2026-12-13T23:59:00-03:00";  // quando as aulas saem do ar
+const LINK_VIP = "https://chat.whatsapp.com/KpvcmSex3THHA2ZHJgdpDt";
+const VIP_A_PARTIR = "2026-12-09T19:30:00-03:00";
 const URL_VENDAS  = "";                            // depois do prazo, a página manda para cá (página de vendas)
 
 (function(){
@@ -211,6 +225,18 @@ const URL_VENDAS  = "";                            // depois do prazo, a página
     document.getElementById("c-s").textContent = pad(s%60);
   }
   tique(); setInterval(tique, 1000);
+
+  function atualizarVIP(){
+    const mostrar = /^https?:\/\//.test(LINK_VIP) && agora() >= t(VIP_A_PARTIR) && agora() < t(PRAZO);
+    document.getElementById("bloco-vip").hidden = !mostrar;
+    document.getElementById("faixa-vip").hidden = !mostrar;
+    if (mostrar) {
+      document.getElementById("botao-vip").href = LINK_VIP;
+      document.getElementById("vip-selo").textContent = AULAS.every(x => feita(x.n)) ? "✓ Você assistiu às 3 aulas" : "Assistiu às 3 aulas?";
+    }
+  }
+  atualizarVIP();
+  setInterval(atualizarVIP, 1000);
 
   if (agora() >= t(PRAZO)) return;
 
@@ -250,7 +276,7 @@ const URL_VENDAS  = "";                            // depois do prazo, a página
     if (capa) capa.onclick = tocar;
     if (btn) btn.onclick = tocar;
     const m = document.getElementById("marca");
-    if (m) m.onchange = () => { marcar(a.n, m.checked); desenharAbas(a.n); };
+    if (m) m.onchange = () => { marcar(a.n, m.checked); desenharAbas(a.n); atualizarVIP(); };
     if (window.fbq && liberada(a)) fbq("trackCustom", "AssistiuAula", { aula: a.n });
     if (rolar) abas.scrollIntoView({ behavior:"smooth", block:"start" });
   }
