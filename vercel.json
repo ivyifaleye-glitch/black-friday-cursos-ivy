@@ -35,6 +35,14 @@
     {
       "source": "/erveira/aulas",
       "destination": "/aulas.html"
+    },
+    {
+      "source": "/erveira/palavras",
+      "destination": "/erveira/palavras.html"
+    },
+    {
+      "source": "/erveira/receita",
+      "destination": "/erveira/receita.html"
     }
   ],
   "headers": [
@@ -96,6 +104,19 @@
         {
           "key": "Content-Security-Policy",
           "value": "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com https://connect.facebook.net"
+        }
+      ]
+    },
+    {
+      "source": "/erveira/r-8a327955b1c3f189597be510/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Receita-Banho-de-brilho-para-o-Ori.pdf\""
         }
       ]
     }
