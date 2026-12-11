@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2A1A0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet">
+<title>Sua receita está liberada · O Despertar da Erveir@</title>
+<style>
+  :root{
+    --raiz:#2A1A0E; --madeira:#6B4526; --girassol:#F0A000; --girassol-claro:#FFC23D;
+    --hibisco:#C0507E; --folha:#4F6B3A; --papel:#F6EEDF; --tinta:#2B2A20;
+    --serif:"Fraunces", Georgia, serif; --mao:"Caveat", cursive; --sans:"DM Sans", system-ui, sans-serif;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  body{ margin:0; background:var(--raiz); color:var(--papel); font-family:var(--sans); font-size:17px;
+        line-height:1.5; -webkit-font-smoothing:antialiased; }
+  @media (min-width:900px){ body{ font-size:18px; } }
+  h1,h2{ font-family:var(--serif); font-weight:400; line-height:1.1; margin:0; }
+  p{ margin:0 0 1em; }
+  .topo{ padding:56px 24px 64px; text-align:center; }
+  @media (min-width:900px){ .topo{ padding:88px 24px 96px; } }
+  .wrap{ max-width:560px; margin:0 auto; }
+  .marca{ display:inline-block; line-height:1; margin-bottom:36px; }
+  .marca__topo{ display:block; font-family:var(--serif); color:var(--papel); font-size:20px; }
+  .marca__nome{ display:inline-block; font-family:var(--mao); font-weight:600; color:var(--girassol);
+                font-size:50px; transform:rotate(-3deg); }
+  @media (min-width:900px){ .marca__topo{ font-size:26px; } .marca__nome{ font-size:66px; } }
+  .mao{ font-family:var(--mao); font-weight:600; color:var(--girassol); font-size:30px; display:inline-block;
+        transform:rotate(-2deg); margin-bottom:10px; }
+  @media (min-width:900px){ .mao{ font-size:40px; } }
+  .titulo{ font-size:36px; margin-bottom:18px; }
+  @media (min-width:900px){ .titulo{ font-size:52px; } }
+  .sub{ color:rgba(246,238,223,.85); margin-bottom:32px; }
+  .botao{ display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:56px;
+          width:100%; padding:0 28px; background:var(--girassol); color:var(--raiz); border:0; border-radius:0;
+          font-family:var(--sans); font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:14px;
+          text-decoration:none; cursor:pointer; transition:background .15s ease; margin:8px 0 14px; }
+  .botao:hover, .botao:focus-visible{ background:var(--girassol-claro); }
+  .botao:focus-visible{ outline:2px solid var(--papel); outline-offset:3px; }
+  .botao[disabled]{ opacity:.6; cursor:wait; }
+  .nota{ font-size:15px; color:rgba(246,238,223,.7); }
+  .nota a{ color:var(--girassol); }
+  .vip{ background:var(--papel); color:var(--tinta); padding:56px 24px 64px; text-align:center; }
+  .vip h2{ color:var(--madeira); font-size:30px; margin-bottom:14px; }
+  @media (min-width:900px){ .vip h2{ font-size:40px; } }
+  .vip .nota{ color:rgba(43,42,32,.7); }
+  footer{ background:var(--raiz); color:rgba(246,238,223,.7); text-align:center; padding:40px 24px 48px; font-size:15px; }
+  footer a{ color:var(--papel); text-decoration:none; border-bottom:1px solid rgba(246,238,223,.35); }
+</style>
+</head>
+<body>
+<section class="topo">
+  <div class="wrap">
+    <div class="marca" aria-label="O Despertar da Erveir@"><span class="marca__topo">O Despertar da</span><span class="marca__nome">Erveir@</span></div>
+    <p class="mao" id="saudacao">Àṣẹ! As 3 palavras estão certas.</p>
+    <h1 class="titulo">A sua receita está liberada</h1>
+    <p class="sub">Banho de brilho para o Orí: camomila, rosa amarela, girassol e macaçá. Um banho de luz para coroar a sua cabeça e começar 2027 com brilho e prosperidade.</p>
+    <a class="botao" id="baixar" href="#" download="Receita-Banho-de-brilho-para-o-Ori.pdf">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3Zm-7 16h16v2H4v-2Z"/></svg>
+      Baixar a receita (PDF)
+    </a>
+    <p class="nota">O arquivo é grande. Se estiver no celular, use o Wi-Fi. Depois de baixar, guarde no seu celular ou no computador para consultar sempre.</p>
+  </div>
+</section>
+
+<section class="vip" id="bloco-vip" hidden>
+  <div class="wrap">
+    <h2>A Turma Girassol está com as vagas abertas</h2>
+    <p>A condição de fundadora da formação Sabedoria Ancestral das Plantas existe só no Grupo VIP, até domingo, 13/12.</p>
+    <a class="botao" id="botao-vip" href="#" target="_blank" rel="noopener">Entrar no Grupo VIP</a>
+    <p class="nota">O único contato oficial da equipe é o Júnior, (24) 99298-8569.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Ivy Ifálèyẹ · Saberes Ancestrais</p>
+  <a href="https://www.instagram.com/ivyifaleye/" target="_blank" rel="noopener">@ivyifaleye</a>
+</footer>
+
+<script>
+/* =====================================================================
+   LINK DO GRUPO VIP: cole abaixo, no lugar de COLE_AQUI.
+   Enquanto estiver COLE_AQUI, o bloco do VIP fica escondido.
+   ===================================================================== */
+const LINK_GRUPO_VIP = "https://chat.whatsapp.com/KpvcmSex3THHA2ZHJgdpDt";
+const PAGINA_FORMULARIO = "/erveira/palavras";
+
+(function(){
+  let dados = null;
+  try { dados = JSON.parse(sessionStorage.getItem("erveira_receita")); } catch (e) {}
+  if (!dados || !dados.link) { location.replace(PAGINA_FORMULARIO); return; }
+
+  document.getElementById("baixar").href = dados.link;
+  if (dados.nome) document.getElementById("saudacao").textContent = "Àṣẹ, " + dados.nome.slice(0, 30) + "! As 3 palavras estão certas.";
+
+  if (/^https:\/\/chat\.whatsapp\.com\//.test(LINK_GRUPO_VIP)) {
+    document.getElementById("botao-vip").href = LINK_GRUPO_VIP;
+    document.getElementById("bloco-vip").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
